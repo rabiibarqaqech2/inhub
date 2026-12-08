@@ -75,6 +75,9 @@ app.post('/api/admin/users',need,adminOnly,async(req,res)=>{const name=str(req.b
   await run('INSERT INTO users(name,email,hash,pw,created) VALUES(?,?,?,?,?)',name,email,hash(pw),enc(pw),Date.now());res.json({ok:1})});
 app.post('/api/admin/users/:id/ban',need,adminOnly,async(req,res)=>{const u=await q('SELECT id,role FROM users WHERE id=?',+req.params.id);if(!u||u.role==='admin')return bad(res,404,'User not found');const b=req.body.banned?1:0;
   await run('UPDATE users SET banned=? WHERE id=?',b,u.id);if(b)await run('DELETE FROM sessions WHERE uid=?',u.id);res.json({ok:1})});
+app.delete('/api/admin/users/:id',need,adminOnly,async(req,res)=>{const u=await q('SELECT id,role FROM users WHERE id=?',+req.params.id);if(!u||u.role==='admin')return bad(res,404,'User not found');
+  for(const f of await all('SELECT DISTINCT f.* FROM files f LEFT JOIN messages m ON m.file=f.id WHERE f.owner=? OR m.src=? OR m.dst=?',u.id,u.id,u.id))await rm(f); // their files + files sent to them
+  await run('DELETE FROM messages WHERE src=? OR dst=?',u.id,u.id);await run('DELETE FROM reads WHERE uid=? OR peer=?',u.id,u.id);await run('DELETE FROM sessions WHERE uid=?',u.id);await run('DELETE FROM users WHERE id=?',u.id);res.json({ok:1})});
 app.get('/api/admin/chats',need,adminOnly,async(req,res)=>res.json(await all('SELECT a.name a,b.name b,COUNT(*) n,MAX(m.ts) ts FROM messages m JOIN users a ON a.id=MIN(m.src,m.dst) JOIN users b ON b.id=MAX(m.src,m.dst) GROUP BY a.id,b.id ORDER BY ts DESC')));
 app.get('/api/admin/chat',need,adminOnly,async(req,res)=>{const a=await q('SELECT id FROM users WHERE name=?',str(req.query.a)),b=await q('SELECT id FROM users WHERE name=?',str(req.query.b));if(!a||!b)return bad(res,404,'User not found');
   res.json((await all('SELECT id,src=? fromA,body,file fid,fname,ts FROM messages WHERE (src=? AND dst=?) OR (src=? AND dst=?) ORDER BY id LIMIT 1000',a.id,a.id,b.id,b.id,a.id)).map(m=>({...m,fromA:!!m.fromA})))});
