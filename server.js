@@ -13,6 +13,8 @@ app.use(async(req,res,next)=>{res.set({'X-Content-Type-Options':'nosniff','Refer
   if(!['GET','HEAD'].includes(req.method)&&req.path!=='/api/blob'&&req.headers['x-inhub']!=='1')return bad(res,403,'Forbidden'); // CSRF guard (cookies are SameSite=Strict too)
   await ready;next()});
 app.use(express.json({limit:'64kb'}));app.use((req,res,next)=>{req.body??={};next()});
+// Vercel serves public/ from its CDN; locally Express serves it. On Vercel, send / to the CDN's index page.
+if(process.env.VERCEL)app.get('/',(req,res)=>res.redirect('/index.html'));else app.use(express.static(path.join(__dirname,'public')));
 app.get('/api/health',(_,res)=>res.json({ok:1}));
 
 const sid=r=>(/(?:^|; )sid=([\w-]+)/.exec(r.headers.cookie||'')||[])[1];
