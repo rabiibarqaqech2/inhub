@@ -1,0 +1,3 @@
+{"headers":[{"source":"/(.*)","headers":[
+{"key":"Content-Security-Policy","value":"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://vercel.com https://*.vercel.com https://*.vercel-storage.com; frame-ancestors 'none'"},
+{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"same-origin"}]}]}

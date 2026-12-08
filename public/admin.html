@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In-hub | admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+<fieldset class="adminbox"><legend>admin / accounts</legend>
+<form id="nu" class="search"><input id="nn" placeholder="new username" required><input id="np" placeholder="password (8+)" required><button type="button" class="ghost" id="gen">random</button><button>create</button></form>
+<h5 id="uerr" role="alert"></h5><div id="ul"></div>
+<p class="note">Passwords are stored encrypted and shown only to the admin.</p></fieldset>
+<fieldset class="adminbox"><legend>conversations</legend><div id="cc"></div><div id="cv"></div></fieldset>
+<fieldset class="adminbox"><legend>storage</legend><div id="ab"></div></fieldset>
+<fieldset class="adminbox"><a href="home.html"><button type="button" class="ghost">back</button></a></fieldset>
+<script src="common.js"></script><script src="admin.js"></script></body></html>

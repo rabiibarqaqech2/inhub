@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In-hub | chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="chatstyle.css">
+<link rel="stylesheet" href="extra.css">
+<link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+<div id="top_bar"><a href="home.html"><button type="button">&lt;</button></a><h1 id="t"></h1></div>
+<div id="chat"></div>
+<div id="ups"></div>
+<form id="send"><div id="bottom_bar">
+<textarea rows="3" name="text" placeholder="write..." id="text" maxlength="4000"></textarea>
+<button type="button" id="clip" title="send files">📎</button>
+<input type="file" id="file" multiple hidden>
+<button>send</button>
+</div></form>
+<script src="common.js"></script><script src="blob.js"></script><script src="chat.js"></script></body></html>

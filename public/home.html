@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In-hub | home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+<fieldset><form id="s">
+<legend>welcome <span id="me"></span></legend>
+<div class="search"><input type="search" placeholder="search a username to chat" id="sh" aria-label="Username" autocomplete="off"><button>&gt;</button></div>
+<h5 id="err" role="alert"></h5>
+<h2>chats</h2><div id="cl" class="chats"></div></form>
+<a href="profile.html"><button type="button" class="ghost">profile</button></a>
+<a href="admin.html" id="adm" hidden><button type="button">admin</button></a>
+<button type="button" class="ghost" id="out">log out</button>
+<p class="note">Conversations may be reviewed by the admin. · v3.0</p>
+</fieldset>
+<script src="common.js"></script><script src="home.js"></script></body></html>

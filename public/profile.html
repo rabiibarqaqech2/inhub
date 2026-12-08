@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>In-hub | profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+<fieldset><form id="f">
+<legend>profile</legend>
+<p class="note">username: <b id="un"></b><br>email: <b id="em"></b></p>
+<h3>change password</h3>
+<label for="c">current password</label><input id="c" type="password" autocomplete="current-password" required>
+<label for="n">new password (8+ characters)</label><input id="n" type="password" minlength="8" autocomplete="new-password" required>
+<label for="r">repeat new password</label><input id="r" type="password" minlength="8" autocomplete="new-password" required>
+<h5 id="msg" role="alert"></h5>
+<button>save password</button>
+</form>
+<a href="home.html"><button type="button" class="ghost">back</button></a></fieldset>
+<script src="common.js"></script><script src="profile.js"></script></body></html>
