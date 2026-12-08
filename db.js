@@ -1,9 +1,11 @@
 'use strict';
 // SQL database: Turso/libSQL (SQLite-compatible, hosted). Without TURSO_DATABASE_URL it uses a local file for development.
-const fs=require('fs'),path=require('path'),crypto=require('crypto'),{createClient}=require('@libsql/client');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
 let url=process.env.TURSO_DATABASE_URL;
 if(!url){if(process.env.VERCEL)throw Error('Set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN');const d=process.env.DATA_DIR||path.join(__dirname,'data');fs.mkdirSync(d,{recursive:true});url='file:'+path.join(d,'inhub.db')}
-const db=createClient({url,authToken:process.env.TURSO_AUTH_TOKEN});
+// remote Turso: pure-JS web client over HTTPS (safe on Vercel); local dev file: Node client
+const {createClient}=url.startsWith('file:')?require('@libsql/client'):require('@libsql/client/web');
+const db=createClient({url:url.replace(/^libsql:/,'https:'),authToken:process.env.TURSO_AUTH_TOKEN});
 const SCHEMA=`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,name TEXT UNIQUE NOT NULL,email TEXT UNIQUE NOT NULL,hash TEXT NOT NULL,pw TEXT,banned INTEGER NOT NULL DEFAULT 0,role TEXT NOT NULL DEFAULT 'user',created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,uid INTEGER NOT NULL,exp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS files(id INTEGER PRIMARY KEY,owner INTEGER NOT NULL,name TEXT NOT NULL,size INTEGER NOT NULL,url TEXT UNIQUE NOT NULL,ts INTEGER NOT NULL);
